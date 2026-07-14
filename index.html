@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduTour</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="estilo.css">
+    <link rel="shortcut icon" href="imagem/logotipoIlha.jpeg" type="image/x-icon">
+</head>
+
+<body>
+
+    <div class="barra-acessibilidade">
+        <button id="btnClarear"><i class="fas fa-sun"></i> Clarear</button>
+        <button id="btnEscurecer"><i class="fas fa-moon"></i> Escurecer</button>
+        <button id="btnVoz"><i class="fas fa-volume-up"></i> Ouvir Página</button>
+        <select id="seletorVozes" aria-label="Seletor de Vozes para Acessibilidade"></select>
+    </div>
+
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="#"><i class="fas fa-bus"></i> EduTour</a>
+            </div>
+            <button class="btn-menu-mobile" id="btnMenuMobile" aria-label="Abrir Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav class="nav-menu" id="navMenu">
+                <a href="#" class="nav-link">Início</a>
+                <a href="#destinos" class="nav-link">Destinos</a>
+                <a href="#sobre" class="nav-link">Sobre</a>
+                <a href="#contato" class="nav-link">Contato</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <h1 class="main-title">Explore o Conhecimento Prático</h1>
+        <p style="margin-bottom: 30px;">Viagens pedagógicas inesquecíveis para escolas e grupos.</p>
+
+        <div class="slider-container">
+            <div class="slider-wrapper" id="sliderWrapper">
+                <div class="slide"><img src="imagem/imagem1.jpeg" alt="Ônibus de turismo"></div>
+                <div class="slide"><img src="" alt="Praia ensolarada"></div>
+                <div class="slide"><img src="imagem/imagem2.jpeg" alt="Parque ecológico florestal"></div>
+                <div class="slide"><img src="imagem/imagem3.jpeg" alt="Planetário e projeções espaciais"></div>
+                <div class="slide"><img src="imagem/imagem4.jpeg" alt="Fachada de museu histórico"></div>
+                <div class="slide"><img src="imagem/imagem5.jpeg" alt="Grupo explorando centro urbano"></div>
+                <div class="slide"><img src="imagem/imagem6.jpeg" alt="Paisagem de montanhas"></div>
+                <div class="slide"><img src="imagem/imagem7.jpeg" alt="Estudantes em trilha de campo"></div>
+            </div>
+        </div>
+
+        <section class="secao-cards-empilhados" id="destinos">
+            <h2 class="titulo-secao">Roteiros Pedagógicos</h2>
+            <p class="subtitulo-secao">Conectando teoria de sala de aula com experiências reais impactantes.</p>
+
+            <div class="container-cards">
+                <div class="card-sticky" id="card1">
+                    <img src="imagem/imagem1.jpeg" alt="Espaço sideral">
+                    <div class="card-conteudo">
+                        <h3>Planetário Estelar</h3>
+                        <p>Uma imersão completa sobre o cosmos, física celeste e a história do nosso sistema solar.</p>
+                    </div>
+                </div>
+                <div class="card-sticky" id="card2">
+                    <img src="imagem/imagem8.jpeg" alt="Parque florestal">
+                    <div class="card-conteudo">
+                        <h3>Trilha Ecológica</h3>
+                        <p>Aulas práticas sobre biomas locais, fauna, flora e a real importância da preservação
+                            ambiental.</p>
+                    </div>
+                </div>
+                <div class="card-sticky" id="card3">
+                    <img src="imagem/imagem4.jpeg" alt="Museu de arte">
+                    <div class="card-conteudo">
+                        <h3>Museu Histórico</h3>
+                        <p>Uma verdadeira viagem no tempo, analisando de perto as transformações culturais da
+                            humanidade.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <p>&copy; 2026 EduTour Viagens Pedagógicas. Todos os direitos reservados.</p>
+            <div class="redes-sociais">
+                <a href="#" class="btn-social facebook" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="btn-social instagram" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="btn-social tiktok" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                <a href="#" class="btn-social whatsapp" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="chat-container">
+        <button class="chat-btn" id="chatBtn" aria-label="Chatbot de suporte"><i class="fab fa-whatsapp"></i></button>
+        <div class="chat-window" id="chatWindow">
+            <div
+                style="background: var(--cor-primaria); color: #fff; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-radius: 12px 12px 0 0;">
+                <span style="font-weight: bold;"><i class="fab fa-whatsapp"></i> Suporte EduTour</span>
+                <button id="chatCloseBtn"
+                    style="background:none; border:none; color:#fff; font-size:1.2rem; cursor:pointer;"><i
+                        class="fas fa-times"></i></button>
+            </div>
+            <div id="chatBody"
+                style="flex:1; padding:15px; overflow-y:auto; background:#efeae2; display:flex; flex-direction:column; gap:10px;">
+            </div>
+            <div
+                style="padding:10px; display:flex; gap:10px; border-top:1px solid #ddd; background: #fff; border-radius: 0 0 12px 12px;">
+                <input type="text" id="chatInput" placeholder="Digite uma opção..."
+                    style="flex:1; padding:8px 12px; border:1px solid #ddd; border-radius:20px; outline:none;">
+                <button id="chatSendBtn"
+                    style="background:var(--cor-whatsapp); color:#fff; border:none; width:38px; height:38px; border-radius:50%; cursor:pointer;"><i
+                        class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+        new window.VLibras.Widget('https://vlibras.gov.br/app');
+    </script>
+    <script src="script.js"></script>
+</body>
+
+</html>

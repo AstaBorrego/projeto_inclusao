@@ -1,0 +1,420 @@
+/* =========================================================================
+   1. VARIÁVEIS DE AMBIENTE (Cores Fluidas e Temas)
+   ========================================================================= */
+:root {
+    --cor-fundo: #f4f9f4;
+    --cor-primaria: #1b4332;       
+    --cor-secundaria: #40916c;     
+    --cor-texto: #2d3748;          
+    --cor-texto-claro: #718096;    
+    --cor-branco: #ffffff;
+    --cor-sombra: rgba(0, 0, 0, 0.1);
+    
+    --cor-facebook: #1877f2;
+    --cor-instagram: #e1306c;
+    --cor-tiktok: #010101;
+    --cor-whatsapp: #25d366;
+    --cor-vlibras: #ffeb3b;
+}
+
+/* Modo Escuro - Altera o valor das variáveis que o restante do CSS consome */
+body.dark-mode {
+    --cor-fundo: #121212;
+    --cor-primaria: #52b788; 
+    --cor-secundaria: #74c69d;
+    --cor-texto: #e0e0e0;
+    --cor-texto-claro: #a0aec0;
+    --cor-branco: #1e1e1e;
+    --cor-sombra: rgba(0, 0, 0, 0.5);
+}
+
+/* Transições suaves globais para todos os containers que herdam cores */
+body, header, .header, .card-sticky, footer, .nav-link, h1, h2, h3, p, .barra-acessibilidade button {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* BARRA SUPERIOR DE ACESSIBILIDADE */
+.barra-acessibilidade {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 40px;
+    background-color: #222;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    z-index: 1002;
+}
+
+.barra-acessibilidade button {
+    background: #333;
+    color: #fff;
+    border: 1px solid #444;
+    padding: 4px 12px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.barra-acessibilidade button:hover {
+    background: #555;
+    transform: translateY(-1px);
+}
+
+.barra-acessibilidade button.ativo {
+    background-color: #c71f37;
+    color: white;
+}
+
+.barra-acessibilidade select {
+    background: #333;
+    color: #fff;
+    border: 1px solid #444;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    padding: 2px 5px;
+    outline: none;
+    cursor: pointer;
+}
+
+/* HEADER & MENU */
+.header {
+    background-color: var(--cor-branco);
+    box-shadow: 0 2px 12px var(--cor-sombra);
+    position: fixed;
+    width: 100%;
+    top: 40px; 
+    left: 0;
+    z-index: 1001;
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo a {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--cor-primaria);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+.nav-menu.active {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: var(--cor-branco);
+    box-shadow: 0 4px 12px var(--cor-sombra);
+    padding: 20px;
+    gap: 15px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--cor-texto);
+    font-weight: 600;
+    font-size: 1.05rem;
+}
+
+.nav-link:hover {
+    color: var(--cor-secundaria);
+}
+
+.btn-menu-mobile {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.6rem;
+    color: var(--cor-primaria);
+    cursor: pointer;
+    padding: 5px;
+}
+
+@media (max-width: 768px) {
+    .btn-menu-mobile {
+        display: block;
+    }
+    .nav-menu {
+        display: none;
+    }
+}
+
+/* CONTEÚDO PRINCIPAL */
+.main-content {
+    max-width: 1200px;
+    margin: 170px auto 50px auto; 
+    padding: 0 20px;
+    text-align: center;
+    flex: 1;
+}
+
+.main-title {
+    font-size: 2.2rem;
+    color: var(--cor-primaria);
+    margin-bottom: 10px;
+}
+
+/* SLIDER */
+.slider-container {
+    width: 100%;
+    max-width: 850px; 
+    height: 360px;    
+    margin: 0 auto 60px auto;
+    overflow: hidden;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px var(--cor-sombra);
+    border: 4px solid var(--cor-branco);
+}
+
+.slider-wrapper {
+    display: flex;
+    width: 800%; 
+    height: 100%;
+    transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.slide {
+    width: 12.5%; 
+    height: 100%;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* SEÇÃO CARDS */
+.secao-cards-empilhados {
+    margin: 80px auto;
+    text-align: center;
+    max-width: 900px;
+}
+
+.titulo-secao {
+    font-size: 2.4rem;
+    color: var(--cor-primaria);
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.subtitulo-secao {
+    font-size: 1.1rem;
+    color: var(--cor-texto-claro);
+    margin-bottom: 50px;
+}
+
+.container-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 40px; 
+    padding-bottom: 50px;
+}
+
+.card-sticky {
+    position: -webkit-sticky;
+    position: sticky;
+    background-color: var(--cor-branco);
+    border-radius: 20px;
+    box-shadow: 0 15px 35px var(--cor-sombra);
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr; 
+    min-height: 300px;
+    text-align: left;
+}
+
+@media (max-width: 600px) {
+    .card-sticky {
+        grid-template-columns: 1fr;
+    }
+}
+
+#card1 { top: 120px; z-index: 1; }
+#card2 { top: 140px; z-index: 2; }
+#card3 { top: 160px; z-index: 3; }
+
+.card-sticky img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-conteudo {
+    padding: 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.card-conteudo h3 {
+    font-size: 1.6rem;
+    color: var(--cor-primaria);
+    margin-bottom: 15px;
+}
+
+.card-conteudo p {
+    font-size: 1rem;
+    color: var(--cor-texto-claro);
+    line-height: 1.6;
+}
+
+/* RODAPÉ */
+.footer {
+    background-color: var(--cor-primaria);
+    color: var(--cor-branco);
+    padding: 35px 20px;
+    margin-top: auto;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.footer p {
+    font-size: 0.95rem;
+    opacity: 0.9;
+}
+
+.redes-sociais {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-social {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--cor-branco);
+    font-size: 1.25rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.btn-social:hover {
+    transform: translateY(-5px);
+}
+
+.btn-social.facebook:hover { background-color: var(--cor-facebook); }
+.btn-social.instagram:hover { background-color: var(--cor-instagram); }
+.btn-social.tiktok:hover { background-color: var(--cor-tiktok); }
+.btn-social.whatsapp:hover { background-color: var(--cor-whatsapp); }
+
+/* CHATBOT */
+.chat-container {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 2000;
+}
+
+.chat-btn {
+    width: 60px;
+    height: 60px;
+    background-color: var(--cor-whatsapp);
+    color: var(--cor-branco);
+    border: none;
+    border-radius: 50%;
+    font-size: 2.1rem;
+    cursor: pointer;
+    box-shadow: 0 5px 16px rgba(0,0,0,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+}
+
+.chat-btn:hover {
+    transform: scale(1.1);
+}
+
+.chat-window {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    bottom: 75px;
+    right: 0;
+    width: 330px;
+    height: 460px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+}
+
+.chat-window.open {
+    display: flex;
+}
+
+.chat-msg {
+    padding: 8px 12px;
+    border-radius: 8px;
+    max-width: 85%;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.chat-msg.bot {
+    background-color: #fff;
+    align-self: flex-start;
+    border-left: 4px solid var(--cor-secundaria);
+    color: #333;
+}
+
+.chat-msg.user {
+    background-color: #d9fdd3;
+    align-self: flex-end;
+    color: #333;
+}
